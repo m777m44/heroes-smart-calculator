@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<title>آلة حاسبة احترافية | HEROES</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --text:#f4f6ff;--muted:#a7b0cf;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.12);
+  --border:rgba(255,255,255,.14);--key:rgba(255,255,255,.09);--key-hover:rgba(255,255,255,.16);
+  --op-bg:rgba(124,77,255,.20);--op-text:#c9b8ff;--accent:#8b6cff;--accent2:#ff4d7a;
+  --green:#3ddc97;--danger:#ff5d73;--field:rgba(0,0,0,.25);--shadow:0 24px 60px rgba(0,0,0,.45);
+  --bg1:#070b1e;--bg2:#141038;--bg3:#3b1055;--input-text:#fff;
+}
+html[data-theme="light"]{
+  --text:#17203a;--muted:#63708f;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.78);
+  --border:rgba(23,32,58,.13);--key:rgba(255,255,255,.72);--key-hover:#fff;
+  --op-bg:rgba(124,77,255,.13);--op-text:#6a3df0;--field:rgba(255,255,255,.75);
+  --shadow:0 24px 55px rgba(76,81,191,.18);--bg1:#d7e6ff;--bg2:#e9dcff;--bg3:#ffe3ef;--input-text:#17203a;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--text);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  background:linear-gradient(150deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background-size:180% 180%;animation:bgShift 16s ease infinite;
+  padding:14px 12px calc(26px + env(safe-area-inset-bottom));overflow-x:hidden;transition:background .5s,color .3s;
+}
+@keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+button,input,select{touch-action:manipulation}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;animation:float 13s ease-in-out infinite;will-change:transform}
+.orb1{width:280px;height:280px;background:#6d4dff;top:-90px;inset-inline-start:-70px}
+.orb2{width:240px;height:240px;background:#ff3d77;bottom:-80px;inset-inline-end:-50px;animation-delay:-5s}
+.orb3{width:150px;height:150px;background:#19c2ff;top:38%;inset-inline-end:8%;animation-delay:-9s;opacity:.35}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.08)}}
+.app{
+  position:relative;z-index:1;max-width:520px;margin:0 auto;
+  background:var(--glass);border:1px solid var(--border);border-radius:28px;
+  box-shadow:var(--shadow);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  padding:18px 16px 20px;animation:entry .6s cubic-bezier(.2,.9,.25,1.2) both;
+}
+@keyframes entry{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+header{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.logo{
+  width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;font-size:27px;border-radius:16px;
+  background:linear-gradient(135deg,#7c4dff,#ff3d77,#ff7a18);box-shadow:0 10px 24px rgba(255,61,119,.38);
+  transition:transform .35s;
+}
+.logo:hover{transform:rotate(-8deg) scale(1.06)}
+.brand{flex:1;min-width:0}
+.brand h1{margin:0;font-size:21px;line-height:1.2;letter-spacing:.1px}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
+.head-actions{display:flex;gap:7px}
+.icon-btn,.pill-btn,.wide-btn,.tab,.chip,.quick-chip{
+  font-family:inherit;color:var(--text);border:1px solid var(--border);background:var(--glass2);
+  cursor:pointer;transition:transform .15s,background .25s,box-shadow .25s;position:relative;overflow:hidden;
+}
+.icon-btn{min-width:40px;height:40px;padding:0 10px;border-radius:13px;font-size:16px;font-weight:800}
+.icon-btn:active,.pill-btn:active,.wide-btn:active,.chip:active,.quick-chip:active{transform:scale(.94)}
+.icon-btn:focus-visible,.pill-btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(139,108,255,.55);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px;padding:6px;border-radius:18px;background:rgba(0,0,0,.14);border:1px solid var(--border);margin-bottom:15px}
+html[data-theme="light"] .tabs{background:rgba(255,255,255,.35)}
+.tab{border:0;background:transparent;border-radius:13px;padding:11px 6px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px}
+.tab.active{background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff;box-shadow:0 8px 20px rgba(124,77,255,.35)}
+.badge{min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#ff7a18;color:#fff;font-size:11px;display:grid;place-items:center}
+.badge.zero{display:none}
+.display{
+  border-radius:22px;border:1px solid var(--border);padding:14px 16px 12px;margin-bottom:12px;
+  background:linear-gradient(160deg,var(--glass2),rgba(0,0,0,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .2s;
+}
+.display.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.display-row{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.pill{font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c4dff,#19a7ff);padding:5px 10px;border-radius:99px}
+.mem-pill{background:linear-gradient(135deg,#12b76a,#19a7ff);direction:ltr}
+.pill-btn{font-size:12px;font-weight:900;border-radius:99px;padding:6px 11px}
+.test-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-inline-start:auto;flex:0 0 9px}
+.test-dot.fail{background:var(--danger);box-shadow:0 0 10px var(--danger)}
+.expr{
+  direction:ltr;text-align:right;font-weight:900;line-height:1.18;min-height:64px;
+  font-size:clamp(34px,10vw,56px);overflow-wrap:anywhere;letter-spacing:.2px;
+}
+.expr.med{font-size:clamp(27px,8vw,42px)}
+.expr.small{font-size:clamp(21px,6.4vw,32px)}
+.expr.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.035)}100%{transform:scale(1)}}
+.live{direction:ltr;text-align:right;min-height:25px;color:var(--green);font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.live.err{color:var(--danger);font-size:14px}
+.controls-row{display:flex;gap:9px;margin-bottom:11px}
+.wide-btn{flex:1;border-radius:15px;padding:12px 8px;font-size:14px;font-weight:900}
+.wide-btn.active{background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff;border-color:transparent}
+.wide-btn.ghost{flex:0 0 86px;color:var(--op-text)}
+#sciChevron{display:inline-block;transition:transform .3s}
+#sciChevron.open{transform:rotate(180deg)}
+.sci-grid{direction:ltr;display:none;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:11px}
+.sci-grid.show{display:grid;animation:slideDown .38s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px) scaleY(.92)}to{opacity:1;transform:none}}
+.sci-btn{
+  font-family:inherit;min-height:50px;border-radius:14px;border:1px solid var(--border);
+  background:var(--op-bg);color:var(--op-text);font-size:15px;font-weight:900;cursor:pointer;
+  position:relative;overflow:hidden;transition:transform .12s,background .2s;
+}
+.sci-btn:active{transform:scale(.92)}
+.sci-btn.active{background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff}
+.sci-btn.const{background:rgba(25,194,255,.16);color:#36c5ff}
+.keypad{direction:ltr;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.key{
+  font-family:inherit;min-height:64px;border-radius:19px;border:1px solid var(--border);
+  background:var(--key);color:var(--text);font-size:25px;font-weight:900;cursor:pointer;
+  position:relative;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.10);
+  transition:transform .12s,background .2s,box-shadow .2s;user-select:none;
+}
+.key:hover{background:var(--key-hover)}
+.key:active{transform:scale(.93)}
+.key.op{background:var(--op-bg);color:var(--op-text);font-size:22px}
+.key.danger{color:var(--danger);background:rgba(255,93,115,.12)}
+.key.equals{
+  background:linear-gradient(135deg,#ff7a18,#ff3d77 55%,#7c4dff);color:#fff;font-size:30px;border:0;
+  box-shadow:0 12px 26px rgba(255,61,119,.38);
+}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);pointer-events:none;animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.recent-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px}
+.recent-head span{font-size:13px;font-weight:900;color:var(--muted)}
+.link-btn{border:0;background:none;color:var(--op-text);font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;padding:6px}
+.recent-item,.hist-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;
+  background:var(--glass2);border:1px solid var(--border);border-radius:16px;padding:11px 13px;margin-bottom:8px;
+  cursor:pointer;animation:fadeSlide .35s both;transition:transform .15s,background .2s;position:relative;
+}
+.recent-item:active,.hist-item:active{transform:scale(.98)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.recent-item .e,.hist-item .e{flex:1;min-width:0;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.recent-item .r,.hist-item .r{font-weight:900;font-size:17px;direction:ltr}
+.hist-item .meta{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.del-btn{flex:0 0 34px;width:34px;height:34px;border-radius:11px;border:1px solid var(--border);background:rgba(255,93,115,.12);color:var(--danger);font-size:17px;font-weight:900;cursor:pointer;position:relative;overflow:hidden}
+.empty-note{color:var(--muted);font-size:13px;text-align:center;padding:14px;border:1px dashed var(--border);border-radius:16px}
+section.view{animation:fadeSlide .35s both}
+[hidden]{display:none!important}
+.view h2{margin:4px 0 5px;font-size:20px}
+.view .sub{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.7}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border-radius:99px;padding:10px 15px;font-size:13.5px;font-weight:900}
+.chip.active{background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff;border-color:transparent}
+.conv-card{border:1px solid var(--border);background:var(--glass2);border-radius:22px;padding:16px}
+.conv-card label{display:block;font-size:13px;font-weight:900;color:var(--muted);margin-bottom:8px}
+#convInput{
+  width:100%;font-family:inherit;font-size:30px;font-weight:900;color:var(--input-text);
+  background:var(--field);border:1px solid var(--border);border-radius:16px;padding:13px 15px;margin-bottom:14px;
+}
+.conv-row{display:grid;grid-template-columns:1fr 46px 1fr;gap:9px;align-items:center;margin-bottom:15px}
+select{
+  width:100%;font-family:inherit;font-size:15px;font-weight:800;color:var(--input-text);
+  background:var(--field);border:1px solid var(--border);border-radius:15px;padding:13px 10px;min-height:52px;
+}
+option{color:#111;background:#fff}
+#swapBtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--border);background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff;font-size:21px;font-weight:900;cursor:pointer;transition:transform .35s;position:relative;overflow:hidden}
+#swapBtn:active{transform:rotate(180deg) scale(.92)}
+.conv-result{text-align:center;border-radius:18px;padding:17px 12px;background:rgba(0,0,0,.16);border:1px solid var(--border)}
+html[data-theme="light"] .conv-result{background:rgba(255,255,255,.5)}
+.conv-result small{color:var(--muted);font-size:12px;font-weight:800}
+#convResult{direction:ltr;font-size:clamp(28px,8vw,42px);font-weight:900;margin:7px 0;overflow-wrap:anywhere;color:var(--green)}
+.quick-row{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.quick-chip{flex:1;min-width:64px;border-radius:13px;padding:11px;font-weight:900;font-size:14px}
+.conv-copy{width:100%;margin-top:11px;border-radius:14px;padding:13px;border:0;background:linear-gradient(135deg,#19a7ff,#7c4dff);color:#fff;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer;position:relative;overflow:hidden}
+.conv-copy:active{transform:scale(.98)}
+.conv-all{margin-top:15px}
+.conv-all h3{margin:0 2px 9px;font-size:15px}
+.conv-row-item{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:start;
+  font-family:inherit;color:var(--text);background:var(--glass2);border:1px solid var(--border);
+  border-radius:15px;padding:12px 14px;margin-bottom:8px;cursor:pointer;position:relative;overflow:hidden;
+}
+.conv-row-item:active{transform:scale(.98)}
+.conv-row-item b{direction:ltr;font-size:16px;overflow-wrap:anywhere;text-align:end}
+.conv-row-item span{color:var(--muted);font-size:13px;font-weight:800}
+.hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clear-btn{border-radius:12px;padding:10px 13px;border:1px solid rgba(255,93,115,.35);background:rgba(255,93,115,.13);color:var(--danger);font-family:inherit;font-weight:900;cursor:pointer;position:relative;overflow:hidden}
+.clear-btn:active{transform:scale(.95)}
+.empty{text-align:center;padding:34px 18px;border:1px dashed var(--border);border-radius:22px;color:var(--muted)}
+.empty .big{font-size:46px;margin-bottom:10px}
+.empty h3{color:var(--text);margin:0 0 7px}
+.empty p{font-size:13px;line-height:1.8;margin:0 0 16px}
+.primary-btn{border:0;border-radius:14px;padding:12px 22px;background:linear-gradient(135deg,#7c4dff,#ff3d77);color:#fff;font-family:inherit;font-weight:900;cursor:pointer;position:relative;overflow:hidden}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:17px 0 0;line-height:1.7}
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);opacity:0;pointer-events:none;z-index:50;max-width:88vw;
+  background:rgba(18,22,44,.92);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);
+  padding:12px 18px;border-radius:99px;font-size:13.5px;font-weight:800;text-align:center;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .3s;box-shadow:0 14px 34px rgba(0,0,0,.35);
+}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media (max-width:380px){
+  .key{min-height:58px;font-size:22px;border-radius:16px}
+  .sci-btn{font-size:13px;min-height:46px}
+  .brand h1{font-size:19px}
+  .app{padding:16px 12px 18px;border-radius:24px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="app">
+  <header>
+    <div class="logo" aria-hidden="true">🧮</div>
+    <div class="brand">
+      <h1>آلة حاسبة احترافية</h1>
+      <p>دقيقة • سريعة • علمية • محول وحدات • سجل محفوظ</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="كتم الصوت" title="الصوت">🔊</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل المظهر" title="المظهر">☀️</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="أقسام التطبيق">
+    <button type="button" class="tab active" data-view="calc" role="tab" aria-selected="true">🧮 الحاسبة</button>
+    <button type="button" class="tab" data-view="conv" role="tab" aria-selected="false">🔄 المحول</button>
+    <button type="button" class="tab" data-view="hist" role="tab" aria-selected="false">🕘 السجل <span class="badge zero" id="histBadge">0</span></button>
+  </nav>
+
+  <main>
+    <section class="view" id="view-calc">
+      <div class="display" id="display">
+        <div class="display-row">
+          <span class="pill" id="modePill">DEG</span>
+          <button type="button" class="pill-btn" id="degBtn" aria-label="تبديل درجة الزاوية">RAD ⇄</button>
+          <span class="pill mem-pill" id="memIndicator" hidden>M = 0</span>
+          <span class="test-dot" id="testDot" title="اختبارات ذاتية"></span>
+        </div>
+        <div class="expr" id="expr" aria-live="polite">0</div>
+        <div class="live" id="live"></div>
+      </div>
+
+      <div class="controls-row">
+        <button type="button" class="wide-btn" id="sciToggle" aria-expanded="false" aria-controls="sciGrid">العمليات العلمية <span id="sciChevron">▾</span></button>
+        <button type="button" class="wide-btn ghost" data-action="ans" aria-label="آخر إجابة">Ans</button>
+      </div>
+
+      <div class="sci-grid" id="sciGrid" dir="ltr">
+        <button type="button" class="sci-btn" data-input="sin(" data-kind="function">sin</button>
+        <button type="button" class="sci-btn" data-input="cos(" data-kind="function">cos</button>
+        <button type="button" class="sci-btn" data-input="tan(" data-kind="function">tan</button>
+        <button type="button" class="sci-btn" data-input="ln(" data-kind="function">ln</button>
+        <button type="button" class="sci-btn" data-input="log(" data-kind="function">log</button>
+        <button type="button" class="sci-btn" data-input="sqrt(" data-kind="function">√</button>
+        <button type="button" class="sci-btn" data-input="^2" data-kind="postfix">x²</button>
+        <button type="button" class="sci-btn" data-input="^" data-kind="operator">x^y</button>
+        <button type="button" class="sci-btn const" data-input="pi" data-kind="constant">π</button>
+        <button type="button" class="sci-btn const" data-input="e" data-kind="constant">e</button>
+        <button type="button" class="sci-btn" data-input="(" data-kind="paren">(</button>
+        <button type="button" class="sci-btn" data-input=")" data-kind="paren">)</button>
+        <button type="button" class="sci-btn" data-input="asin(" data-kind="function">asin</button>
+        <button type="button" class="sci-btn" data-input="acos(" data-kind="function">acos</button>
+        <button type="button" class="sci-btn" data-input="atan(" data-kind="function">atan</button>
+        <button type="button" class="sci-btn" data-input="%" data-kind="postfix">%</button>
+        <button type="button" class="sci-btn" data-input="!" data-kind="postfix">x!</button>
+        <button type="button" class="sci-btn" data-action="ans">Ans</button>
+        <button type="button" class="sci-btn" data-action="memClear" title="مسح الذاكرة">MC</button>
+        <button type="button" class="sci-btn" data-action="memRecall" title="استدعاء الذاكرة">MR</button>
+        <button type="button" class="sci-btn" data-action="memAdd" title="إضافة للذاكرة">M+</button>
+        <button type="button" class="sci-btn" data-action="memSub" title="طرح من الذاكرة">M−</button>
+        <button type="button" class="sci-btn" data-action="memStore" title="حفظ في الذاكرة">MS</button>
+        <button type="button" class="sci-btn" data-action="sign" title="عكس الإشارة">±</button>
+        <button type="button" class="sci-btn" data-action="back" title="حذف">⌫</button>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key danger" data-action="clear" aria-label="مسح الكل">C</button>
+        <button type="button" class="key op" data-action="back" aria-label="مسح حرف">⌫</button>
+        <button type="button" class="key op" data-input="%" data-kind="postfix" aria-label="نسبة مئوية">%</button>
+        <button type="button" class="key op" data-input="/" data-kind="operator" aria-label="قسمة">÷</button>
+        <button type="button" class="key" data-input="7" data-kind="number">7</button>
+        <button type="button" class="key" data-input="8" data-kind="number">8</button>
+        <button type="button" class="key" data-input="9" data-kind="number">9</button>
+        <button type="button" class="key op" data-input="*" data-kind="operator" aria-label="ضرب">×</button>
+        <button type="button" class="key" data-input="4" data-kind="number">4</button>
+        <button type="button" class="key" data-input="5" data-kind="number">5</button>
+        <button type="button" class="key" data-input="6" data-kind="number">6</button>
+        <button type="button" class="key op" data-input="-" data-kind="operator" aria-label="طرح">−</button>
+        <button type="button" class="key" data-input="1" data-kind="number">1</button>
+        <button type="button" class="key" data-input="2" data-kind="number">2</button>
+        <button type="button" class="key" data-input="3" data-kind="number">3</button>
+        <button type="button" class="key op" data-input="+" data-kind="operator" aria-label="جمع">+</button>
+        <button type="button" class="key op" data-action="sign" aria-label="عكس الإشارة">±</button>
+        <button type="button" class="key" data-input="0" data-kind="number">0</button>
+        <button type="button" class="key" data-input="." data-kind="number">.</button>
+        <button type="button" class="key equals" data-action="equals" aria-label="يساوي">=</button>
+      </div>
+
+      <div class="recent-head">
+        <span>آخر النتائج</span>
+        <button type="button" class="link-btn" id="clearRecentBtn">مسح</button>
+      </div>
+      <div id="recentList"></div>
+    </section>
+
+    <section class="view" id="view-conv" hidden>
+      <h2>محول الوحدات الذكي 🔄</h2>
+      <p class="sub">حوّل بين الطول والوزن والحرارة والمساحة والحجم والزمن والبيانات والسرعة بدقة عالية ودون إنترنت.</p>
+      <div class="chips" id="convChips" role="tablist" aria-label="فئات التحويل"></div>
+      <div class="conv-card">
+        <label for="convInput">القيمة</label>
+        <input id="convInput" type="text" inputmode="decimal" autocomplete="off" value="1" aria-label="قيمة التحويل">
+        <div class="conv-row">
+          <select id="convFrom" aria-label="من وحدة"></select>
+          <button type="button" id="swapBtn" aria-label="تبديل الوحدات" title="تبديل">⇄</button>
+          <select id="convTo" aria-label="إلى وحدة"></select>
+        </div>
+        <div class="conv-result">
+          <small id="convFormula">النتيجة</small>
+          <div id="convResult">—</div>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="quick-chip" data-qval="1">1</button>
+          <button type="button" class="quick-chip" data-qval="10">10</button>
+          <button type="button" class="quick-chip" data-qval="100">100</button>
+          <button type="button" class="quick-chip" data-qval="1000">1000</button>
+        </div>
+        <button type="button" class="conv-copy" id="convCopy">📋 نسخ النتيجة</button>
+      </div>
+      <div class="conv-all">
+        <h3>كل التحويلات</h3>
+        <div id="convAll"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-hist" hidden>
+      <div class="hist-head">
+        <h2>سجل الحسابات 🕘</h2>
+        <button type="button" class="clear-btn" id="clearHistBtn">مسح الكل</button>
+      </div>
+      <p class="sub">اضغط أي نتيجة لإعادتها إلى الآلة الحاسبة، أو احذف عنصراً واحداً بزر الحذف.</p>
+      <div id="histList"></div>
+    </section>
+  </main>
+
+  <p class="foot">HEROES Calculator • يعمل بالكامل دون إنترنت • تُحفظ بياناتك محلياً على جهازك</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* بنية Auto-Perfect: تخزين آمن، صوت، محلل تعبيرات، حاسبة، محول، سجل، اختبارات ذاتية */
+var STORE_KEY = 'heroes_calc_v2';
+var persisted = {};
+try {
+  var rawSaved = window.localStorage ? window.localStorage.getItem(STORE_KEY) : null;
+  if (rawSaved) persisted = JSON.parse(rawSaved) || {};
+} catch (e) { persisted = {}; }
+
+var state = {
+  theme: persisted.theme === 'light' ? 'light' : 'dark',
+  soundOn: persisted.soundOn !== false,
+  degMode: persisted.degMode !== false,
+  sciOpen: !!persisted.sciOpen,
+  history: [],
+  memory: (typeof persisted.memory === 'number' && isFinite(persisted.memory)) ? persisted.memory : 0,
+  lastAns: (typeof persisted.lastAns === 'number' && isFinite(persisted.lastAns)) ? persisted.lastAns : 0,
+  expr: '0',
+  justEvaluated: false,
+  convCat: typeof persisted.convCat === 'string' ? persisted.convCat : 'length',
+  convFrom: typeof persisted.convFrom === 'string' ? persisted.convFrom : 'm',
+  convTo: typeof persisted.convTo === 'string' ? persisted.convTo : 'km'
+};
+
+function sanitizeHistory(input){
+  var out = [];
+  if (!Array.isArray(input)) return out;
+  for (var i = 0; i < input.length && out.length < 100; i++) {
+    var it = input[i];
+    if (it && typeof it.expr === 'string' && typeof it.result === 'string') {
+      out.push({
+        expr: it.expr,
+        result: it.result,
+        value: (typeof it.value === 'number' && isFinite(it.value)) ? it.value : parseFloat(it.result) || 0,
+        ts: (typeof it.ts === 'number' && isFinite(it.ts)) ? it.ts : Date.now()
+      });
+    }
+  }
+  return out;
+}
+state.history = sanitizeHistory(persisted.history);
+
+function save(){
+  try {
+    var data = {
+      theme: state.theme,
+      soundOn: state.soundOn,
+      degMode: state.degMode,
+      sciOpen: state.sciOpen,
+      history: state.history,
+      memory: state.memory,
+      lastAns: state.lastAns,
+      convCat: state.convCat,
+      convFrom: state.convFrom,
+      convTo: state.convTo
+    };
+    if (window.localStorage) window.localStorage.setItem(STORE_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+
+var els = {
+  soundBtn: document.getElementById('soundBtn'),
+  themeBtn: document.getElementById('themeBtn'),
+  histBadge: document.getElementById('histBadge'),
+  testDot: document.getElementById('testDot'),
+  modePill: document.getElementById('modePill'),
+  degBtn: document.getElementById('degBtn'),
+  memIndicator: document.getElementById('memIndicator'),
+  display: document.getElementById('display'),
+  expr: document.getElementById('expr'),
+  live: document.getElementById('live'),
+  sciToggle: document.getElementById('sciToggle'),
+  sciChevron: document.getElementById('sciChevron'),
+  sciGrid: document.getElementById('sciGrid'),
+  recentList: document.getElementById('recentList'),
+  clearRecentBtn: document.getElementById('clearRecentBtn'),
+  convChips: document.getElementById('convChips'),
+  convInput: document.getElementById('convInput'),
+  convFrom: document.getElementById('convFrom'),
+  convTo: document.getElementById('convTo'),
+  swapBtn: document.getElementById('swapBtn'),
+  convResult: document.getElementById('convResult'),
+  convFormula: document.getElementById('convFormula'),
+  convCopy: document.getElementById('convCopy'),
+  convAll: document.getElementById('convAll'),
+  histList: document.getElementById('histList'),
+  clearHistBtn: document.getElementById('clearHistBtn'),
+  toast: document.getElementById('toast'),
+  viewCalc: document.getElementById('view-calc'),
+  viewConv: document.getElementById('view-conv'),
+  viewHist: document.getElementById('view-hist')
+};
+
+function all(selector){
+  return Array.prototype.slice.call(document.querySelectorAll(selector));
+}
+
+/* ---------- الصوت ---------- */
+var audioCtx = null;
+var toastTimer = null;
+function ensureAudio(){
+  if (!state.soundOn) return null;
+  try {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+function tone(freq, dur, type, vol, delay){
+  var ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    var t = ctx.currentTime + (delay || 0);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(vol || 0.045, t);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+function playSound(kind){
+  if (!state.soundOn) return;
+  try {
+    if (kind === 'error') {
+      tone(165, 0.13, 'sawtooth', 0.05, 0);
+      tone(118, 0.17, 'sawtooth', 0.045, 0.09);
+    } else if (kind === 'equals') {
+      tone(523, 0.09, 'sine', 0.045, 0);
+      tone(659, 0.09, 'sine', 0.045, 0.07);
+      tone(784, 0.14, 'sine', 0.05, 0.14);
+    } else if (kind === 'clear') {
+      tone(520, 0.08, 'triangle', 0.045, 0);
+      tone(340, 0.11, 'triangle', 0.04, 0.06);
+    } else {
+      tone(660, 0.045, 'sine', 0.035, 0);
+    }
+  } catch (e) {}
+}
+function applySoundUI(){
+  try {
+    if (els.soundBtn) {
+      els.soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
+      els.soundBtn.setAttribute('aria-label', state.soundOn ? 'كتم الصوت' : 'تشغيل الصوت');
+      els.soundBtn.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
+    }
+  } catch (e) {}
+}
+
+/* ---------- التنسيق والعرض ---------- */
+function formatNum(n){
+  if (typeof n !== 'number' || isNaN(n)) return 'خطأ';
+  if (!isFinite(n)) return 'خطأ';
+  if (Object.is(n, -0)) n = 0;
+  var abs = Math.abs(n);
+  if (abs !== 0 && (abs >= 1e15 || abs < 1e-9)) {
+    return String(parseFloat(n.toExponential(12)));
+  }
+  return String(parseFloat(n.toPrecision(15)));
+}
+function pretty(s){
+  var out = String(s || '0');
+  out = out.split('*').join('×');
+  out = out.split('/').join('÷');
+  out = out.split('-').join('−');
+  out = out.split('sqrt').join('√');
+  out = out.split('pi').join('π');
+  out = out.split('ans').join('Ans');
+  return out;
+}
+function showToast(msg){
+  try {
+    if (!els.toast) return;
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove('show'); }, 2300);
+  } catch (e) {}
+}
+function shakeDisplay(){
+  try {
+    if (!els.display) return;
+    els.display.classList.remove('shake');
+    void els.display.offsetWidth;
+    els.display.classList.add('shake');
+    setTimeout(function(){ els.display.classList.remove('shake'); }, 500);
+  } catch (e) {}
+}
+function updateMemoryIndicator(){
+  try {
+    if (!els.memIndicator) return;
+    els.memIndicator.hidden = state.memory === 0;
+    els.memIndicator.textContent = 'M = ' + formatNum(state.memory);
+  } catch (e) {}
+}
+function hasOperator(s){
+  if (/[+\-*\/^%!()]/.test(s)) return true;
+  if (s.indexOf('√') >= 0) return true;
+  if (s.indexOf('sin') >= 0 || s.indexOf('cos') >= 0 || s.indexOf('tan') >= 0) return true;
+  if (s.indexOf('ln') >= 0 || s.indexOf('log') >= 0) return true;
+  return false;
+}
+function updateDisplay(){
+  try {
+    var text = pretty(state.expr) || '0';
+    if (els.expr) {
+      els.expr.textContent = text;
+      els.expr.classList.toggle('med', text.length > 18 && text.length <= 30);
+      els.expr.classList.toggle('small', text.length > 30);
+    }
+    updateMemoryIndicator();
+    if (!els.live) return;
+    els.live.classList.remove('err');
+    if (state.justEvaluated) {
+      els.live.textContent = '= ' + text;
+      return;
+    }
+    if (state.expr === '0' || !hasOperator(state.expr)) {
+      els.live.textContent = '';
+      return;
+    }
+    var res = evaluateSafe(state.expr);
+    if (res.ok) {
+      els.live.textContent = '= ' + formatNum(res.value);
+    } else {
+      els.live.textContent = '';
+    }
+  } catch (e) {}
+}
+
+/* ---------- محلل التعبيرات: نزول تكراري آمن دون تنفيذ نصوص ---------- */
+var FUNCTIONS = ['asin','acos','atan','sin','cos','tan','ln','log','sqrt'];
+function isDigit(ch){ return ch >= '0' && ch <= '9'; }
+function isLetter(ch){ return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'); }
+
+function tokenize(src){
+  var tokens = [];
+  var i = 0;
+  while (i < src.length) {
+    var ch = src.charAt(i);
+    if (ch === ' ' || ch === '\t' || ch === '\n') { i++; continue; }
+    if (isDigit(ch) || ch === '.') {
+      var s = '';
+      var dotSeen = false;
+      while (i < src.length && (isDigit(src.charAt(i)) || src.charAt(i) === '.')) {
+        if (src.charAt(i) === '.') {
+          if (dotSeen) throw new Error('رقم غير صحيح');
+          dotSeen = true;
+        }
+        s += src.charAt(i);
+        i++;
+      }
+      if (i < src.length && (src.charAt(i) === 'e' || src.charAt(i) === 'E')) {
+        var j = i + 1;
+        if (src.charAt(j) === '+' || src.charAt(j) === '-') j++;
+        if (j < src.length && isDigit(src.charAt(j))) {
+          s += src.charAt(i); i++;
+          if (src.charAt(i) === '+' || src.charAt(i) === '-') { s += src.charAt(i); i++; }
+          while (i < src.length && isDigit(src.charAt(i))) { s += src.charAt(i); i++; }
+        }
+      }
+      var v = parseFloat(s);
+      if (!isFinite(v)) throw new Error('رقم غير صالح');
+      tokens.push({ t: 'num', v: v });
+      continue;
+    }
+    if (ch === 'π') { tokens.push({ t: 'const', v: Math.PI }); i++; continue; }
+    if (ch === '√') { tokens.push({ t: 'func', v: 'sqrt' }); i++; continue; }
+    if (isLetter(ch)) {
+      var w = '';
+      while (i < src.length && isLetter(src.charAt(i))) { w += src.charAt(i); i++; }
+      w = w.toLowerCase();
+      if (w === 'pi') tokens.push({ t: 'const', v: Math.PI });
+      else if (w === 'e') tokens.push({ t: 'const', v: Math.E });
+      else if (w === 'ans') tokens.push({ t: 'const', v: state.lastAns });
+      else if (FUNCTIONS.indexOf(w) >= 0) tokens.push({ t: 'func', v: w });
+      else throw new Error('رمز غير معروف');
+      continue;
+    }
+    if ('+-*/%^!()'.indexOf(ch) >= 0) {
+      if (ch === '(') tokens.push({ t: 'lparen' });
+      else if (ch === ')') tokens.push({ t: 'rparen' });
+      else if (ch === '!') tokens.push({ t: 'fact' });
+      else if (ch === '%') tokens.push({ t: 'percent' });
+      else tokens.push({ t: 'op', v: ch });
+      i++;
+      continue;
+    }
+    throw new Error('رمز غير صالح');
+  }
+  var out = [];
+  for (var k = 0; k < tokens.length; k++) {
+    var cur = tokens[k];
+    if (out.length > 0) {
+      var prev = out[out.length - 1];
+      var prevEnd = prev.t === 'num' || prev.t === 'const' || prev.t === 'rparen' || prev.t === 'fact' || prev.t === 'percent';
+      var curStart = cur.t === 'num' || cur.t === 'const' || cur.t === 'func' || cur.t === 'lparen';
+      if (prevEnd && curStart) out.push({ t: 'op', v: '*' });
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+function factorialValue(x){
+  if (x < 0 || Math.floor(x) !== x) throw new Error('العاملي يحتاج عدداً صحيحاً موجباً');
+  if (x > 170) throw new Error('العدد كبير جداً');
+  var r = 1;
+  for (var i = 2; i <= x; i++) r *= i;
+  return r;
+}
+function applyFunction(name, x){
+  var toRad = state.degMode ? x * Math.PI / 180 : x;
+  var out = 0;
+  if (name === 'sin') out = Math.sin(toRad);
+  else if (name === 'cos') out = Math.cos(toRad);
+  else if (name === 'tan') {
+    out = Math.tan(toRad);
+    if (!isFinite(out)) throw new Error('نتيجة غير معرفة');
+  } else if (name === 'asin') {
+    if (x < -1 || x > 1) throw new Error('مجال asin من ‎-1‎ إلى ‎1‎');
+    out = Math.asin(x);
+    if (state.degMode) out = out * 180 / Math.PI;
+  } else if (name === 'acos') {
+    if (x < -1 || x > 1) throw new Error('مجال acos من ‎-1‎ إلى ‎1‎');
+    out = Math.acos(x);
+    if (state.degMode) out = out * 180 / Math.PI;
+  } else if (name === 'atan') {
+    out = Math.atan(x);
+    if (state.degMode) out = out * 180 / Math.PI;
+  } else if (name === 'ln') {
+    if (x <= 0) throw new Error('اللوغاريتم يحتاج عدداً موجباً');
+    out = Math.log(x);
+  } else if (name === 'log') {
+    if (x <= 0) throw new Error('اللوغاريتم يحتاج عدداً موجباً');
+    out = Math.log(x) / Math.LN10;
+  } else if (name === 'sqrt') {
+    if (x < 0) throw new Error('لا يوجد جذر لعدد سالب');
+    out = Math.sqrt(x);
+  } else {
+    throw new Error('دالة غير معروفة');
+  }
+  if (typeof out !== 'number' || isNaN(out) || !isFinite(out)) throw new Error('نتيجة غير منتهية');
+  return out;
+}
+
+function evaluateExpr(src){
+  if (!src || !String(src).trim()) throw new Error('أدخل تعبيراً');
+  var tokens = tokenize(String(src));
+  if (!tokens.length) throw new Error('تعبير فارغ');
+  var pos = 0;
+  function peek(){ return pos < tokens.length ? tokens[pos] : null; }
+  function take(){ var t = peek(); pos++; return t; }
+  function parseExpression(){
+    var v = parseTerm();
+    while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+      var op = take().v;
+      var r = parseTerm();
+      v = op === '+' ? v + r : v - r;
+    }
+    return v;
+  }
+  function parseTerm(){
+    var v = parseUnary();
+    while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+      var op = take().v;
+      var r = parseUnary();
+      if (op === '/' && r === 0) throw new Error('القسمة على صفر غير ممكنة');
+      v = op === '*' ? v * r : v / r;
+    }
+    return v;
+  }
+  function parseUnary(){
+    if (peek() && peek().t === 'op' && peek().v === '-') { take(); return -parseUnary(); }
+    if (peek() && peek().t === 'op' && peek().v === '+') { take(); return parseUnary(); }
+    return parsePower();
+  }
+  function parsePower(){
+    var base = parsePostfix();
+    if (peek() && peek().t === 'op' && peek().v === '^') {
+      take();
+      var exp = parseUnary();
+      var val = Math.pow(base, exp);
+      if (typeof val !== 'number' || isNaN(val) || !isFinite(val)) throw new Error('نتيجة غير منتهية');
+      return val;
+    }
+    return base;
+  }
+  function parsePostfix(){
+    var v = parseAtom();
+    while (peek() && (peek().t === 'fact' || peek().t === 'percent')) {
+      var tk = take();
+      if (tk.t === 'fact') v = factorialValue(v);
+      else v = v / 100;
+    }
+    return v;
+  }
+  function parseAtom(){
+    var tok = take();
+    if (!tok) throw new Error('تعبير ناقص');
+    if (tok.t === 'num' || tok.t === 'const') return tok.v;
+    if (tok.t === 'func') {
+      var arg = 0;
+      if (peek() && peek().t === 'lparen') {
+        take();
+        arg = parseExpression();
+        if (!peek() || peek().t !== 'rparen') throw new Error('قوس مفقود');
+        take();
+      } else {
+        arg = parseUnary();
+      }
+      return applyFunction(tok.v, arg);
+    }
+    if (tok.t === 'lparen') {
+      var inside = parseExpression();
+      if (!peek() || peek().t !== 'rparen') throw new Error('قوس مفقود');
+      take();
+      return inside;
+    }
+    throw new Error('تعبير غير صحيح');
+  }
+  var result = parseExpression();
+  if (pos !== tokens.length) throw new Error('صيغة غير صحيحة');
+  if (typeof result !== 'number' || isNaN(result) || !isFinite(result)) throw new Error('نتيجة غير منتهية');
+  return result;
+}
+function evaluateSafe(src){
+  try {
+    return { ok: true, value: evaluateExpr(src), error: '' };
+  } catch (e) {
+    var msg = 'خطأ في الحساب';
+    try { if (e && e.message) msg = e.message; } catch (err) {}
+    return { ok: false, value: 0, error: msg };
+  }
+}
+
+/* ---------- إدخال الآلة ---------- */
+function trailingHasDot(s){
+  for (var i = s.length - 1; i >= 0; i--) {
+    var c = s.charAt(i);
+    if (c === '.') return true;
+    if (!isDigit(c)) return false;
+  }
+  return false;
+}
+function removeLastToken(s){
+  if (!s) return '0';
+  var names = ['asin','acos','atan','sqrt','sin','cos','tan','log','ln','ans','pi'];
+  var lower = s.toLowerCase();
+  for (var i = 0; i < names.length; i++) {
+    if (lower.length >= names[i].length && lower.slice(lower.length - names[i].length) === names[i]) {
+      var cut = s.slice(0, s.length - names[i].length);
+      return cut || '0';
+    }
+  }
+  var shorter = s.slice(0, -1);
+  return shorter || '0';
+}
+function handleInput(value, kind){
+  try {
+    playSound('click');
+    var cur = state.expr;
+    if (state.justEvaluated) {
+      if (kind === 'operator' || kind === 'postfix') cur = formatNum(state.lastAns);
+      else cur = '';
+      state.justEvaluated = false;
+    }
+    if (kind === 'number') {
+      if (value === '.' && trailingHasDot(cur)) { shakeDisplay(); showToast('لا يمكن وضع نقطتين في نفس الرقم'); return; }
+      if (cur === '0' && value !== '.') cur = value;
+      else cur += value;
+    } else if (kind === 'operator') {
+      if (!cur) cur = '0';
+      var last = cur.charAt(cur.length - 1);
+      if ('+-*/^'.indexOf(last) >= 0) {
+        if (value === '-' && last !== '-') cur += value;
+        else if (value === '-' && last === '-') { /* تجاهل منع التكرار */ }
+        else cur = cur.slice(0, -1) + value;
+      } else {
+        cur += value;
+      }
+    } else {
+      cur += value;
+    }
+    if (cur.length > 140) { showToast('التعبير طويل جداً'); return; }
+    state.expr = cur || '0';
+    updateDisplay();
+  } catch (e) { showToast('حدث خطأ أثناء الإدخال'); }
+}
+function currentValue(){
+  var r = evaluateSafe(state.expr);
+  if (r.ok) return r.value;
+  var n = parseFloat(state.expr);
+  return isFinite(n) ? n : 0;
+}
+function doEquals(){
+  try {
+    var res = evaluateSafe(state.expr);
+    if (!res.ok) {
+      shakeDisplay();
+      playSound('error');
+      if (els.live) {
+        els.live.textContent = res.error;
+        els.live.classList.add('err');
+      }
+      showToast(res.error);
+      return;
+    }
+    var formatted = formatNum(res.value);
+    var oldExpr = state.expr;
+    state.lastAns = res.value;
+    state.expr = formatted;
+    state.justEvaluated = true;
+    addHistory(oldExpr, formatted, res.value);
+    updateDisplay();
+    if (els.expr) {
+      els.expr.classList.remove('pop');
+      void els.expr.offsetWidth;
+      els.expr.classList.add('pop');
+    }
+    playSound('equals');
+    save();
+  } catch (e) { showToast('تعذر إتمام الحساب'); }
+}
+function handleMemory(action){
+  try {
+    var v = currentValue();
+    if (action === 'memClear') {
+      state.memory = 0;
+      showToast('تم مسح الذاكرة');
+    } else if (action === 'memAdd') {
+      state.memory += v;
+      showToast('أُضيف إلى الذاكرة: ' + formatNum(state.memory));
+    } else if (action === 'memSub') {
+      state.memory -= v;
+      showToast('الذاكرة الآن: ' + formatNum(state.memory));
+    } else if (action === 'memStore') {
+      state.memory = v;
+      showToast('حُفظ في الذاكرة: ' + formatNum(state.memory));
+    }
+    updateMemoryIndicator();
+    save();
+  } catch (e) { showToast('خطأ في الذاكرة'); }
+}
+function handleAction(action){
+  try {
+    if (action === 'clear') {
+      state.expr = '0';
+      state.justEvaluated = false;
+      updateDisplay();
+      playSound('clear');
+    } else if (action === 'back') {
+      state.expr = removeLastToken(state.expr);
+      state.justEvaluated = false;
+      updateDisplay();
+      playSound('click');
+    } else if (action === 'equals') {
+      doEquals();
+    } else if (action === 'sign') {
+      var r = evaluateSafe(state.expr);
+      if (r.ok && state.expr !== '0') {
+        state.expr = formatNum(-r.value);
+        state.lastAns = -r.value;
+        state.justEvaluated = true;
+      } else if (state.expr.charAt(0) === '-') {
+        state.expr = state.expr.slice(1) || '0';
+        state.justEvaluated = false;
+      } else if (state.expr !== '0') {
+        state.expr = '-' + state.expr;
+        state.justEvaluated = false;
+      }
+      updateDisplay();
+      playSound('click');
+    } else if (action === 'ans') {
+      handleInput('ans', 'constant');
+    } else if (action === 'memRecall') {
+      state.expr = formatNum(state.memory);
+      state.justEvaluated = false;
+      updateDisplay();
+      playSound('click');
+      showToast('الذاكرة: ' + formatNum(state.memory));
+    } else if (action === 'memClear' || action === 'memAdd' || action === 'memSub' || action === 'memStore') {
+      playSound('click');
+      handleMemory(action);
+    }
+  } catch (e) { showToast('حدث خطأ غير متوقع'); }
+}
+
+/* ---------- السجل ---------- */
+function addHistory(exprStr, resultStr, value){
+  try {
+    state.history.unshift({ expr: exprStr, result: resultStr, value: value, ts: Date.now() });
+    if (state.history.length > 100) state.history = state.history.slice(0, 100);
+    renderHistory();
+  } catch (e) {}
+}
+function formatTime(ts){
+  try {
+    return new Date(ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+function loadHistoryItem(item){
+  try {
+    state.expr = item.result;
+    state.justEvaluated = false;
+    switchView('calc');
+    updateDisplay();
+    playSound('click');
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  } catch (e) {}
+}
+function renderList(container, items, isRecent){
+  if (!container) return;
+  container.innerHTML = '';
+  if (!items.length) {
+    var empty = document.createElement('div');
+    empty.className = 'empty-note';
+    empty.textContent = isRecent ? 'لا توجد نتائج بعد — ابدأ الحساب' : 'السجل فارغ حالياً';
+    container.appendChild(empty);
+    return;
+  }
+  items.forEach(function(item, idx){
+    var row = document.createElement('div');
+    row.className = isRecent ? 'recent-item' : 'hist-item';
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
+    row.setAttribute('aria-label', 'استخدام النتيجة ' + item.result);
+    var eSpan = document.createElement('span');
+    eSpan.className = 'e';
+    eSpan.textContent = pretty(item.expr);
+    if (!isRecent) {
+      var meta = document.createElement('span');
+      meta.className = 'meta';
+      meta.textContent = formatTime(item.ts);
+      eSpan.appendChild(document.createElement('br'));
+      eSpan.appendChild(meta);
+    }
+    var rSpan = document.createElement('span');
+    rSpan.className = 'r';
+    rSpan.textContent = item.result;
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'del-btn';
+    del.textContent = '×';
+    del.setAttribute('aria-label', 'حذف من السجل');
+    row.appendChild(eSpan);
+    row.appendChild(rSpan);
+    row.appendChild(del);
+    row.addEventListener('click', function(){ loadHistoryItem(item); });
+    row.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); loadHistoryItem(item); }
+    });
+    del.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      state.history.splice(idx, 1);
+      renderHistory();
+      save();
+      playSound('click');
+      showToast('تم الحذف من السجل');
+    });
+    container.appendChild(row);
+  });
+}
+function renderHistory(){
+  try {
+    if (els.histBadge) {
+      var count = state.history.length;
+      els.histBadge.textContent = String(count > 99 ? '99+' : count);
+      els.histBadge.classList.toggle('zero', count === 0);
+    }
+    renderList(els.recentList, state.history.slice(0, 5), true);
+    renderList(els.histList, state.history, false);
+  } catch (e) {}
+}
+function armClear(btn, action){
+  if (!btn) return;
+  var armed = false;
+  var timer = null;
+  btn.addEventListener('click', function(){
+    try {
+      if (!armed) {
+        armed = true;
+        btn.dataset.old = btn.textContent;
+        btn.textContent = 'اضغط مرة أخرى للتأكيد';
+        showToast('اضغط مرة أخرى للتأكيد');
+        timer = setTimeout(function(){
+          armed = false;
+          btn.textContent = btn.dataset.old || 'مسح';
+        }, 3000);
+        return;
+      }
+      if (timer) clearTimeout(timer);
+      armed = false;
+      btn.textContent = btn.dataset.old || btn.textContent;
+      action();
+    } catch (e) { showToast('تعذر المسح'); }
+  });
+}
+
+/* ---------- المحول ---------- */
+function U(id, label, sym, f){ return { id: id, label: label, sym: sym, f: f }; }
+var CONVERSIONS = {
+  length: { label: 'الطول', icon: '📏', units: [
+    U('m','متر','m',1), U('km','كيلومتر','km',1000), U('cm','سنتيمتر','cm',0.01),
+    U('mm','مليمتر','mm',0.001), U('mi','ميل','mi',1609.344), U('yd','ياردة','yd',0.9144),
+    U('ft','قدم','ft',0.3048), U('in','بوصة','in',0.0254)
+  ]},
+  weight: { label: 'الوزن', icon: '⚖️', units: [
+    U('kg','كيلوغرام','kg',1), U('g','غرام','g',0.001), U('mg','مليغرام','mg',0.000001),
+    U('t','طن','t',1000), U('lb','رطل','lb',0.45359237), U('oz','أونصة','oz',0.028349523)
+  ]},
+  temp: { label: 'الحرارة', icon: '🌡️', units: [
+    U('C','مئوية','°C',1), U('F','فهرنهايت','°F',1), U('K','كلفن','K',1)
+  ]},
+  area: { label: 'المساحة', icon: '🟦', units: [
+    U('m2','متر مربع','m²',1), U('km2','كم مربع','km²',1000000), U('cm2','سم مربع','cm²',0.0001),
+    U('ha','هكتار','ha',10000), U('acre','فدان','acre',4046.8564224), U('ft2','قدم مربع','ft²',0.09290304)
+  ]},
+  volume: { label: 'الحجم', icon: '🧊', units: [
+    U('L','لتر','L',1), U('mL','ملليلتر','mL',0.001), U('m3','متر مكعب','m³',1000),
+    U('gal','غالون','gal',3.785411784), U('cup','كوب','cup',0.236588), U('tsp','ملعقة صغيرة','tsp',0.00492892)
+  ]},
+  time: { label: 'الزمن', icon: '⏱️', units: [
+    U('s','ثانية','s',1), U('min','دقيقة','min',60), U('h','ساعة','h',3600),
+    U('day','يوم','day',86400), U('week','أسبوع','week',604800), U('ms','ملي ثانية','ms',0.001)
+  ]},
+  speed: { label: 'السرعة', icon: '🚗', units: [
+    U('ms','متر/ث','m/s',1), U('kmh','كم/س','km/h',0.2777777778),
+    U('mph','ميل/س','mph',0.44704), U('kn','عقدة','kn',0.514444)
+  ]},
+  data: { label: 'البيانات', icon: '💾', units: [
+    U('B','بايت','B',1), U('KB','كيلوبايت','KB',1024), U('MB','ميغابايت','MB',1048576),
+    U('GB','جيغابايت','GB',1073741824), U('TB','تيرابايت','TB',1099511627776), U('bit','بت','bit',0.125)
+  ]}
+};
+function unitById(catKey, id){
+  var cat = CONVERSIONS[catKey];
+  if (!cat) return null;
+  for (var i = 0; i < cat.units.length; i++) if (cat.units[i].id === id) return cat.units[i];
+  return null;
+}
+function toCelsius(v, id){
+  if (id === 'F') return (v - 32) * 5 / 9;
+  if (id === 'K') return v - 273.15;
+  return v;
+}
+function fromCelsius(v, id){
+  if (id === 'F') return v * 9 / 5 + 32;
+  if (id === 'K') return v + 273.15;
+  return v;
+}
+function convertValue(v, catKey, fromId, toId){
+  if (catKey === 'temp') return fromCelsius(toCelsius(v, fromId), toId);
+  var from = unitById(catKey, fromId);
+  var to = unitById(catKey, toId);
+  if (!from || !to) throw new Error('وحدة غير صحيحة');
+  return v * from.f / to.f;
+}
+function populateSelect(select, units, selected){
+  if (!select) return;
+  select.innerHTML = '';
+  units.forEach(function(u){
+    var o = document.createElement('option');
+    o.value = u.id;
+    o.textContent = u.label + ' (' + u.sym + ')';
+    select.appendChild(o);
+  });
+  for (var i = 0; i < units.length; i++) {
+    if (units[i].id === selected) { select.value = selected; break; }
+  }
+}
+function renderAllConversions(value, fromId){
+  if (!els.convAll) return;
+  els.convAll.innerHTML = '';
+  var cat = CONVERSIONS[state.convCat] || CONVERSIONS.length;
+  cat.units.forEach(function(u){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'conv-row-item';
+    var lab = document.createElement('span');
+    lab.textContent = u.label;
+    var val = document.createElement('b');
+    if (typeof value === 'number' && isFinite(value)) {
+      try { val.textContent = formatNum(convertValue(value, state.convCat, fromId, u.id)) + ' ' + u.sym; }
+      catch (e) { val.textContent = '—'; }
+    } else {
+      val.textContent = '—';
+    }
+    b.appendChild(lab);
+    b.appendChild(val);
+    b.addEventListener('click', function(){
+      try {
+        if (els.convTo) els.convTo.value = u.id;
+        playSound('click');
+        computeConverter();
+      } catch (e) {}
+    });
+    els.convAll.appendChild(b);
+  });
+}
+function computeConverter(){
+  try {
+    if (!els.convInput || !els.convFrom || !els.convTo) return;
+    state.convFrom = els.convFrom.value;
+    state.convTo = els.convTo.value;
+    var raw = String(els.convInput.value || '').replace(',', '.').trim();
+    var v = parseFloat(raw);
+    var fromU = unitById(state.convCat, state.convFrom);
+    var toU = unitById(state.convCat, state.convTo);
+    if (isNaN(v) || !isFinite(v)) {
+      if (els.convResult) els.convResult.textContent = '—';
+      if (els.convFormula) els.convFormula.textContent = 'أدخل قيمة صالحة للتحويل';
+      renderAllConversions(NaN, state.convFrom);
+      return;
+    }
+    var res = convertValue(v, state.convCat, state.convFrom, state.convTo);
+    if (els.convResult) els.convResult.textContent = formatNum(res) + ' ' + (toU ? toU.sym : '');
+    if (els.convFormula) {
+      els.convFormula.textContent = formatNum(v) + ' ' + (fromU ? fromU.sym : '') + ' = ' + formatNum(res) + ' ' + (toU ? toU.sym : '');
+    }
+    renderAllConversions(v, state.convFrom);
+    save();
+  } catch (e) {
+    try { if (els.convResult) els.convResult.textContent = 'خطأ'; } catch (err) {}
+  }
+}
+function buildConverter(){
+  try {
+    if (!CONVERSIONS[state.convCat]) state.convCat = 'length';
+    if (els.convChips) {
+      els.convChips.innerHTML = '';
+      Object.keys(CONVERSIONS).forEach(function(key){
+        var cat = CONVERSIONS[key];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (key === state.convCat ? ' active' : '');
+        b.textContent = cat.icon + ' ' + cat.label;
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', key === state.convCat ? 'true' : 'false');
+        b.addEventListener('click', function(){
+          state.convCat = key;
+          playSound('click');
+          buildConverter();
+        });
+        els.convChips.appendChild(b);
+      });
+    }
+    var catObj = CONVERSIONS[state.convCat];
+    if (!unitById(state.convCat, state.convFrom)) state.convFrom = catObj.units[0].id;
+    if (!unitById(state.convCat, state.convTo)) state.convTo = (catObj.units[1] ? catObj.units[1].id : catObj.units[0].id);
+    populateSelect(els.convFrom, catObj.units, state.convFrom);
+    populateSelect(els.convTo, catObj.units, state.convTo);
+    computeConverter();
+  } catch (e) {}
+}
+function copyText(text){
+  function fallback(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('تم نسخ النتيجة');
+    } catch (e) { showToast('تعذر النسخ'); }
+  }
+  try {
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast('تم نسخ النتيجة'); }).catch(function(){ fallback(); });
+    } else {
+      fallback();
+    }
+  } catch (e) { fallback(); }
+}
+
+/* ---------- المظهر والزوايا والعلمية ---------- */
+function applyTheme(){
+  try {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    if (els.themeBtn) {
+      els.themeBtn.textContent = state.theme === 'light' ? '🌙' : '☀️';
+      els.themeBtn.setAttribute('aria-label', state.theme === 'light' ? 'الوضع الداكن' : 'الوضع الفاتح');
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', state.theme === 'light' ? '#e9dcff' : '#0b1026');
+  } catch (e) {}
+}
+function applyDeg(){
+  try {
+    if (els.modePill) els.modePill.textContent = state.degMode ? 'DEG' : 'RAD';
+    if (els.degBtn) els.degBtn.textContent = state.degMode ? 'RAD ⇄' : 'DEG ⇄';
+    updateDisplay();
+  } catch (e) {}
+}
+function applySci(){
+  try {
+    if (els.sciGrid) els.sciGrid.classList.toggle('show', state.sciOpen);
+    if (els.sciChevron) els.sciChevron.classList.toggle('open', state.sciOpen);
+    if (els.sciToggle) els.sciToggle.setAttribute('aria-expanded', state.sciOpen ? 'true' : 'false');
+  } catch (e) {}
+}
+function switchView(name){
+  try {
+    all('.tab').forEach(function(b){
+      var active = b.getAttribute('data-view') === name;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (els.viewCalc) els.viewCalc.hidden = name !== 'calc';
+    if (els.viewConv) els.viewConv.hidden = name !== 'conv';
+    if (els.viewHist) els.viewHist.hidden = name !== 'hist';
+    if (name === 'hist') renderHistory();
+    if (name === 'conv') computeConverter();
+  } catch (e) {}
+}
+
+/* ---------- الاختبارات الذاتية ---------- */
+function runTests(){
+  try {
+    var savedDeg = state.degMode;
+    state.degMode = true;
+    var cases = [
+      ['2+3*4', 14], ['(2+3)*4', 20], ['2^10', 1024], ['10/4', 2.5], ['5!', 120],
+      ['sqrt(16)', 4], ['log(1000)', 3], ['ln(e)', 1], ['50%', 0.5], ['sin(90)', 1]
+    ];
+    var passed = 0;
+    cases.forEach(function(c){
+      try {
+        var v = evaluateExpr(c[0]);
+        if (Math.abs(v - c[1]) < 1e-9) passed++;
+      } catch (e) {}
+    });
+    state.degMode = savedDeg;
+    var ok = passed === cases.length;
+    if (els.testDot) {
+      els.testDot.classList.toggle('fail', !ok);
+      els.testDot.title = ok ? ('اجتاز الآلة ' + passed + ' اختبارات') : ('نجح ' + passed + ' من ' + cases.length);
+    }
+  } catch (e) {
+    try { if (els.testDot) els.testDot.classList.add('fail'); } catch (err) {}
+  }
+}
+
+/* ---------- الروابط والأحداث ---------- */
+function bindEvents(){
+  try {
+    if (els.themeBtn) els.themeBtn.addEventListener('click', function(){
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+      playSound('click');
+      save();
+      showToast(state.theme === 'light' ? 'المظهر الفاتح' : 'المظهر الداكن');
+    });
+    if (els.soundBtn) els.soundBtn.addEventListener('click', function(){
+      state.soundOn = !state.soundOn;
+      applySoundUI();
+      save();
+      if (state.soundOn) playSound('equals');
+      showToast(state.soundOn ? 'الصوت يعمل' : 'تم كتم الصوت');
+    });
+    if (els.degBtn) els.degBtn.addEventListener('click', function(){
+      state.degMode = !state.degMode;
+      applyDeg();
+      playSound('click');
+      save();
+      showToast(state.degMode ? 'وضع الدرجات DEG' : 'وضع الراديان RAD');
+    });
+    if (els.sciToggle) els.sciToggle.addEventListener('click', function(){
+      state.sciOpen = !state.sciOpen;
+      applySci();
+      playSound('click');
+      save();
+    });
+    all('.tab').forEach(function(b){
+      b.addEventListener('click', function(){
+        playSound('click');
+        switchView(b.getAttribute('data-view'));
+      });
+    });
+    all('[data-input]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        handleInput(btn.getAttribute('data-input'), btn.getAttribute('data-kind') || 'value');
+      });
+    });
+    all('[data-action]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        handleAction(btn.getAttribute('data-action'));
+      });
+    });
+    all('[data-qval]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        try {
+          if (els.convInput) els.convInput.value = btn.getAttribute('data-qval');
+          playSound('click');
+          computeConverter();
+        } catch (e) {}
+      });
+    });
+    if (els.convInput) {
+      els.convInput.addEventListener('input', function(){ computeConverter(); });
+      els.convInput.addEventListener('change', function(){ computeConverter(); });
+    }
+    if (els.convFrom) els.convFrom.addEventListener('change', function(){ playSound('click'); computeConverter(); });
+    if (els.convTo) els.convTo.addEventListener('change', function(){ playSound('click'); computeConverter(); });
+    if (els.swapBtn) els.swapBtn.addEventListener('click', function(){
+      try {
+        var a = els.convFrom.value;
+        els.convFrom.value = els.convTo.value;
+        els.convTo.value = a;
+        playSound('click');
+        computeConverter();
+      } catch (e) {}
+    });
+    if (els.convCopy) els.convCopy.addEventListener('click', function(){
+      playSound('click');
+      if (els.convResult) copyText(els.convResult.textContent);
+    });
+    armClear(els.clearRecentBtn, function(){
+      state.history = [];
+      renderHistory();
+      save();
+      playSound('clear');
+      showToast('تم مسح السجل');
+    });
+    armClear(els.clearHistBtn, function(){
+      state.history = [];
+      renderHistory();
+      save();
+      playSound('clear');
+      showToast('تم مسح كل السجل');
+    });
+    document.addEventListener('pointerdown', function(e){
+      try {
+        var target = e.target;
+        var btn = target && target.closest ? target.closest('button') : null;
+        if (!btn) return;
+        var rect = btn.getBoundingClientRect();
+        var d = Math.max(rect.width, rect.height);
+        var span = document.createElement('span');
+        span.className = 'ripple';
+        span.style.width = d + 'px';
+        span.style.height = d + 'px';
+        span.style.left = (e.clientX - rect.left - d / 2) + 'px';
+        span.style.top = (e.clientY - rect.top - d / 2) + 'px';
+        btn.appendChild(span);
+        setTimeout(function(){ if (span.parentNode) span.parentNode.removeChild(span); }, 650);
+      } catch (err) {}
+    });
+    document.addEventListener('keydown', function(e){
+      try {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (els.viewCalc && els.viewCalc.hidden) return;
+        var key = e.key;
+        if (key === 'Enter' || key === '=') {
+          if (e.repeat) return;
+          e.preventDefault();
+          doEquals();
+        } else if (key === 'Backspace') {
+          e.preventDefault();
+          handleAction('back');
+        } else if (key === 'Escape' || key === 'Delete') {
+          e.preventDefault();
+          handleAction('clear');
+        } else if (key.length === 1 && '0123456789'.indexOf(key) >= 0) {
+          handleInput(key, 'number');
+        } else if (key === '.' || key === ',') {
+          handleInput('.', 'number');
+        } else if (key === '+' || key === '-' || key === '*' || key === '/' || key === '^') {
+          handleInput(key, 'operator');
+        } else if (key === '%') {
+          handleInput('%', 'postfix');
+        } else if (key === '(' || key === ')') {
+          handleInput(key, 'paren');
+        } else if (key === '!') {
+          handleInput('!', 'postfix');
+        } else if (key.toLowerCase() === 'p') {
+          handleInput('pi', 'constant');
+        }
+      } catch (err) {}
+    });
+  } catch (e) {}
+}
+
+/* ---------- التهيئة ---------- */
+try {
+  bindEvents();
+  applyTheme();
+  applySoundUI();
+  applyDeg();
+  applySci();
+  renderHistory();
+  buildConverter();
+  updateDisplay();
+  runTests();
+  save();
+} catch (e) {
+  try { console.error(e); } catch (err) {}
+  try { showToast('حدث خطأ أثناء بدء التطبيق'); } catch (err2) {}
+}
+})();
+</script>
+</body>
+</html>
